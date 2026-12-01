@@ -16,6 +16,8 @@ class Results:
     cpu: list  # seconds, median over repetitions
     context: dict
     repetitions: int
+    gpu_range: list  # (fastest, slowest) repetition for every size
+    fits: dict  # Google Benchmark O(n) fit: name -> (seconds per n, RMS)
 
     @property
     def speedup(self):
@@ -32,12 +34,20 @@ def load(path):
         report = json.load(file)
 
     samples = {"cuda_vecadd": {}, "eigen_vecadd": {}}
+    fits = {name: [None, None] for name in samples}
     for entry in report["benchmarks"]:
         if entry.get("error_occurred"):
             raise SystemExit(f"benchmark failed: {entry['name']}: "
                              f"{entry.get('error_message')}")
         # Aggregates (median, BigO, ...) are recomputed or not needed here.
         if entry.get("run_type", "iteration") != "iteration":
+            name = entry.get("run_name", entry["name"]).split("/")[0]
+            name = name.removesuffix("_BigO").removesuffix("_RMS")
+            if name in fits and "real_coefficient" in entry:
+                fits[name][0] = (entry["real_coefficient"]
+                                 * SECONDS[entry["time_unit"]])
+            if name in fits and "rms" in entry:
+                fits[name][1] = entry["rms"]
             continue
         parts = entry.get("run_name", entry["name"]).split("/")
         if parts[0] in samples:
@@ -54,6 +64,9 @@ def load(path):
         cpu=[statistics.median(cpu[n]) for n in sizes],
         context=report.get("context", {}),
         repetitions=min(len(gpu[n]) for n in sizes),
+        gpu_range=[(min(gpu[n]), max(gpu[n])) for n in sizes],
+        fits={name: tuple(fit) for name, fit in fits.items()
+              if None not in fit},
     )
 
 

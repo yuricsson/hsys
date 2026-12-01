@@ -1,0 +1,9 @@
+{
+  "gpu_bandwidth": 484,
+  "gpu_l2_kb": 2816,
+  "cpu_bandwidth": 25.6,
+  "sources": [
+    "NVIDIA GeForce GTX 1080 Ti : Technical Specifications // Vortez : [сайт]. – URL: https://www.vortez.net/articles_pages/nvidia_gtx_1080_ti_review,2.html (дата обращения: 01.12.2026).",
+    "Intel Core i7-4720HQ Processor : Specifications // Intel : [сайт]. – URL: https://www.intel.com/content/www/us/en/products/sku/78934/intel-core-i74720hq-processor-6m-cache-up-to-3-60-ghz/specifications.html (дата обращения: 01.12.2026)."
+  ]
+}

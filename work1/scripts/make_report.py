@@ -275,6 +275,8 @@ def build(args):
     results = load(args.benchmarks) if args.benchmarks else None
     system = (json.loads(Path(args.system).read_text(encoding="utf-8"))
               if args.system else {})
+    hardware = (json.loads(Path(args.hardware).read_text(encoding="utf-8"))
+                if args.hardware else {})
     document = new_document()
     title_page(document, args)
 
@@ -288,7 +290,8 @@ def build(args):
     text("Освоить базовые навыки программирования CUDA: работу с одномерными "
          "сетками нитей и динамической памятью устройства. Изучить паттерн "
          "проектирования data + view.")
-    text(f"Ссылка на репозиторий с полным кодом проекта: {args.repo}")
+    link = text(f"Ссылка на репозиторий с полным кодом проекта: {args.repo}")
+    link.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     heading("2 Реализация основных классов и CUDA-кёрнела")
     text("Проект собирается с помощью CMake и Ninja (стандарт C++20). Код "
@@ -393,7 +396,10 @@ def build(args):
     if results is None:
         text(f"Интерпретация измерений: {PENDING}.")
     else:
-        for item in analysis.paragraphs(results, args.gpu_bandwidth):
+        gpu_peak = hardware.get("gpu_bandwidth", args.gpu_bandwidth)
+        for item in analysis.paragraphs(
+                results, gpu_peak, hardware.get("cpu_bandwidth"),
+                hardware.get("gpu_l2_kb")):
             text(item)
 
     heading("6 Вывод")
@@ -406,6 +412,14 @@ def build(args):
     text(summary)
     text(analysis.conclusion(results) if results else
          f"Выводы по производительности: {PENDING}.")
+
+    if hardware.get("sources"):
+        title = paragraph(document, "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ",
+                          WD_ALIGN_PARAGRAPH.CENTER, indent=False, bold=True)
+        title.paragraph_format.page_break_before = True
+        title.paragraph_format.space_after = Pt(21)
+        for index, source in enumerate(hardware["sources"], 1):
+            paragraph(document, f"{index} {source}", WD_ALIGN_PARAGRAPH.LEFT)
 
     document.save(args.out)
     print(f"report written to {args.out}")
@@ -422,6 +436,8 @@ def parser():
     result.add_argument("--repo", default="______________________________")
     result.add_argument("--gpu-bandwidth", type=float,
                         help="peak GPU memory bandwidth from the spec, GB/s")
+    result.add_argument("--hardware",
+                        help="JSON with hardware specifications and sources")
     result.add_argument("--out", default="report.docx")
     result.add_argument("--out-dir", default="results")
     return result
