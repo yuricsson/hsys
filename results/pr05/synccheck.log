@@ -1,0 +1,47 @@
+========= COMPUTE-SANITIZER
+Running main() from D:\Torrent01\Yes\tmp\pr03-deps\googletest-src\googletest\src\gtest_main.cc
+[==========] Running 18 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 18 tests from Reduction/VectorSum
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_1
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_1 (2186 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_2
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_2 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_3
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_3 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_127
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_127 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_129
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_129 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_512
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_512 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_541
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_541 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_1037
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_1037 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/NoBr_262149
+[       OK ] Reduction/VectorSum.MatchesEigen/NoBr_262149 (5 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_1
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_1 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_2
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_2 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_3
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_3 (2 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_127
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_127 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_129
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_129 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_512
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_512 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_541
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_541 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_1037
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_1037 (1 ms)
+[ RUN      ] Reduction/VectorSum.MatchesEigen/Br_262149
+[       OK ] Reduction/VectorSum.MatchesEigen/Br_262149 (2 ms)
+[----------] 18 tests from Reduction/VectorSum (2216 ms total)
+
+[----------] Global test environment tear-down
+[==========] 18 tests from 1 test suite ran. (2216 ms total)
+[  PASSED  ] 18 tests.
+========= ERROR SUMMARY: 0 errors

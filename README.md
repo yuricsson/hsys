@@ -1,5 +1,37 @@
 # Гибридные вычислительные системы
 
+## Практическая работа № 5. Параллельная редукция
+
+`work5_core` содержит две реализации суммы вектора типа `float`. В NoBr
+дерево редукции использует разделяемую память и барьеры блока. В Br
+кёрнел собирает суммы варпов через `__shfl_down_sync` и хранит в
+разделяемой памяти только восемь частичных сумм. Обе реализации принимают
+`VectorView<float>` по значению и принимают указатель на накопитель GPU.
+Перед запуском накопитель нужно обнулить в том же потоке CUDA.
+
+Сборка под GTX 1080 Ti требует CUDA Toolkit 12.9 и архитектуры 61. Для другой
+видеокарты укажите её архитектуру или уберите параметр, чтобы CMake определил
+её автоматически. Команды для Developer PowerShell for VS.
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=61
+cmake --build build --target work5_tests work5_benchmarks
+build/work5/work5_tests.exe
+build/work5/work5_benchmarks.exe --benchmark_repetitions=7 --benchmark_min_time=0.012s --benchmark_enable_random_interleaving=true --benchmark_out_format=json --benchmark_out=bench.json
+```
+
+Для верхней точки нужен непрерывный CUDA-буфер размером 8 ГиБ и запас памяти
+для контекста. Google Benchmark сообщает об ошибке выделения для размеров,
+которые недоступны на устройстве. В `results/pr05` находятся исходный JSON,
+CSV со всеми медианами и протоколы проверок. Скрипт `work5/report.py`
+строит PDF с обоими графиками и сохраняет CSV. Для PDF требуется Python
+с ReportLab и шрифтами Windows или совместимыми шрифтами, передаваемыми
+через `--fonts`.
+
+```powershell
+python work5/report.py results/pr05/bench.json work5.pdf
+```
+
 ## Практическая работа № 4. CUDA WMMA
 
 Оператор `operator*` для `Matrix<__half>` использует WMMA для размеров,
