@@ -51,21 +51,7 @@ void matmul_naive(MatrixView<AtomT> a, MatrixView<AtomT> b, MatrixView<AtomT> c,
     HSYS_CUDA_CHECK(cudaGetLastError());
 }
 
-template <typename AtomT>
-Matrix<AtomT> operator*(const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs) {
-    if (lhs.ncols() != rhs.nrows()) {
-        throw std::invalid_argument("operator*: incompatible matrix dimensions");
-    }
-
-    Matrix<AtomT> result(lhs.nrows(), rhs.ncols());
-    matmul_naive(lhs.view(), rhs.view(), result.view());
-    return result;
-}
-
 template void matmul_naive(MatrixView<float>, MatrixView<float>, MatrixView<float>, cudaStream_t);
 template void matmul_naive(MatrixView<double>, MatrixView<double>, MatrixView<double>,
                            cudaStream_t);
-template Matrix<float> operator*(const Matrix<float>&, const Matrix<float>&);
-template Matrix<double> operator*(const Matrix<double>&, const Matrix<double>&);
-
 }  // namespace hsys
