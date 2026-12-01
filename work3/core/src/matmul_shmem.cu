@@ -23,7 +23,8 @@ __global__ void kernel_matmul_shmem(MatrixView<AtomT> a, MatrixView<AtomT> b,
     const auto y = threadIdx.y;
     const auto row = static_cast<std::size_t>(blockIdx.y) * kTile + y;
     const auto col = static_cast<std::size_t>(blockIdx.x) * kTile + x;
-    AtomT sum{0};
+    using Accumulator = std::conditional_t<std::is_same_v<AtomT, __half>, float, AtomT>;
+    Accumulator sum{0};
 
     for (std::size_t base = 0; base < a.ncols(); base += kTile) {
         const auto a_col = base + x;
@@ -34,14 +35,15 @@ __global__ void kernel_matmul_shmem(MatrixView<AtomT> a, MatrixView<AtomT> b,
 
         #pragma unroll
         for (unsigned int p = 0; p < kTile; ++p) {
-            sum += tile_a[y][p] * tile_b[p][x];
+            sum += static_cast<Accumulator>(tile_a[y][p]) *
+                   static_cast<Accumulator>(tile_b[p][x]);
         }
 
         __syncthreads();
     }
 
     if (row < c.nrows() && col < c.ncols()) {
-        c(row, col) = sum;
+        c(row, col) = static_cast<AtomT>(sum);
     }
 }
 
@@ -69,6 +71,7 @@ Matrix<AtomT> operator*(const Matrix<AtomT>& a, const Matrix<AtomT>& b) {
 
 template void matmul_shmem(MatrixView<float>, MatrixView<float>, MatrixView<float>, cudaStream_t);
 template void matmul_shmem(MatrixView<double>, MatrixView<double>, MatrixView<double>, cudaStream_t);
+template void matmul_shmem(MatrixView<__half>, MatrixView<__half>, MatrixView<__half>, cudaStream_t);
 template Matrix<float> operator*(const Matrix<float>&, const Matrix<float>&);
 template Matrix<double> operator*(const Matrix<double>&, const Matrix<double>&);
 

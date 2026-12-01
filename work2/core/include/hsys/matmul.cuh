@@ -14,8 +14,11 @@ template <typename AtomT>
 void matmul_naive(MatrixView<AtomT> a, MatrixView<AtomT> b, MatrixView<AtomT> c,
                   cudaStream_t stream = nullptr);
 
-/// Произведение матриц на устройстве. Определено для float и double.
+/// Произведение матриц на устройстве. Реализация для __half находится в work4_core.
 template <typename AtomT>
 Matrix<AtomT> operator*(const Matrix<AtomT>& lhs, const Matrix<AtomT>& rhs);
+
+template <>
+Matrix<__half> operator*(const Matrix<__half>& lhs, const Matrix<__half>& rhs);
 
 }  // namespace hsys

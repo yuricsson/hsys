@@ -12,7 +12,7 @@ namespace hsys {
 /// Фасад: разделяемые данные (Data) и собственное представление (MatrixView).
 /// Копия матрицы ссылается на те же данные, что и оригинал.
 template <typename AtomT>
-requires std::is_arithmetic_v<AtomT>
+requires (std::is_arithmetic_v<AtomT> || std::is_same_v<AtomT, __half>)
 class Matrix {
 private:
     // Порядок объявления важен: view_ инициализируется указателем из data_.
