@@ -21,7 +21,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 build\work3\tests\work3_tests.exe --gtest_output=xml:build/tests.xml
 compute-sanitizer --tool memcheck --leak-check full --error-exitcode 1 build\work3\tests\work3_tests.exe
-build\work3\benchmarks\work3_benchmarks.exe --benchmark_repetitions=7 --benchmark_min_time=0.15s --benchmark_out=build/bench.json --benchmark_out_format=json
+build\work3\benchmarks\work3_benchmarks.exe --benchmark_repetitions=7 --benchmark_min_time=0.06s --benchmark_enable_random_interleaving=true --benchmark_out=build/bench.json --benchmark_out_format=json
 py -m pip install Pillow
 py work3/report/plot_pr03.py build/bench.json build/figures
 ```
