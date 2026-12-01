@@ -56,6 +56,10 @@ def main():
     cpu = [median(measurements["matmul_eigen", n]) for n in SIZES]
 
     complexity = chart("Время, мс")
+    complexity.update_yaxes(
+        tickmode="array", tickvals=[0.0001, 0.001, 0.01, 0.1, 1, 10, 100],
+        ticktext=["0,0001", "0,001", "0,01", "0,1", "1", "10", "100"],
+    )
     add_series(complexity, "CUDA (GPU)", gpu, "#0b6580")
     add_series(complexity, "Eigen (CPU)", cpu, "#a33c23", symbol="square")
     add_series(complexity, "Ориентир N³",
@@ -63,6 +67,10 @@ def main():
                "#626b75", "dot", "x")
 
     speedup = chart("Ускорение, раз")
+    speedup.update_yaxes(
+        tickmode="array", tickvals=[0.1, 0.2, 0.5, 1, 2, 5, 10],
+        ticktext=["0,1", "0,2", "0,5", "1", "2", "5", "10"],
+    )
     add_series(speedup, "Eigen / CUDA", [c / g for c, g in zip(cpu, gpu)], "#0b6580")
     speedup.add_hline(y=1, line_color="#626b75", line_dash="dot")
     speedup.update_layout(showlegend=False)
