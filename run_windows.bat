@@ -74,7 +74,7 @@ if exist build rmdir /s /q build
 if errorlevel 1 goto failed
 
 echo.
-echo DONE. The report is results\report.docx
+echo DONE. See report.docx in the results folder (work 2: results\work2)
 explorer results
 pause
 exit /b 0

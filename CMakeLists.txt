@@ -32,3 +32,4 @@ if(MSVC)
 endif()
 
 add_subdirectory(work1)
+add_subdirectory(work2)

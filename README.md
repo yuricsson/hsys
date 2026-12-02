@@ -18,6 +18,32 @@ work1/
 run.py         сборка, тесты, замеры, отчёт
 ```
 
+## Практическая работа №2: наивное умножение матриц
+
+| Компонент | Назначение |
+|---|---|
+| `MatrixView<T>` | тривиально копируемое представление матрицы (row-major) |
+| `Matrix<T>` | фасад: `shared_ptr<Data<T>>` и `MatrixView<T>` |
+| `matmul_naive`, `operator*` | кёрнел `kernel_matmul_naive`, двумерная сетка |
+
+```
+work2/
+  core/        библиотека work2_core (использует Data из work1_core)
+  tests/       Google Test, эталон — Eigen
+  benchmarks/  Google Benchmark, CUDA Events API
+  scripts/     графики и отчёт
+```
+
+Сборка, тесты, проверка утечек, замеры и отчёт одной командой:
+
+```bash
+pip install -r work1/scripts/requirements.txt
+python run.py --work 2
+```
+
+В Windows: `run_windows.bat --work 2`. Результаты появятся в
+`results/work2/`.
+
 ## Требования
 
 - видеокарта NVIDIA с драйвером;

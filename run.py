@@ -79,6 +79,8 @@ def system_info():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=int, choices=(1, 2), default=1,
+                        help="number of the practical work")
     parser.add_argument("--student", help="name for the title page")
     parser.add_argument("--group", help="group for the title page")
     parser.add_argument("--repo", help="repository URL")
@@ -90,7 +92,11 @@ def main():
     for tool in ("cmake", "ninja", "nvcc", "nvidia-smi"):
         if not shutil.which(tool):
             raise SystemExit(f"'{tool}' is not in PATH (see README.md)")
-    RESULTS.mkdir(exist_ok=True)
+    global RESULTS, LOG
+    if args.work != 1:
+        RESULTS = RESULTS / f"work{args.work}"
+        LOG = RESULTS / "log.txt"
+    RESULTS.mkdir(parents=True, exist_ok=True)
     # Results of an earlier run must never end up in a new report.
     for stale in ("tests.xml", "benchmarks.json", "leaks.log", "log.txt"):
         (RESULTS / stale).unlink(missing_ok=True)
@@ -99,7 +105,7 @@ def main():
         "-DCMAKE_BUILD_TYPE=Release")
     run("cmake", "--build", "build")
 
-    tests = executable("work1_tests")
+    tests = executable(f"work{args.work}_tests")
     failed = run(tests, f"--gtest_output=xml:{RESULTS / 'tests.xml'}",
                  check=False)
     if failed:
@@ -112,7 +118,7 @@ def main():
         run(sanitizer, "--leak-check", "full", "--report-api-errors", "no",
             "--log-file", RESULTS / "leaks.log", tests, "--gtest_brief=1", check=False)
 
-    run(executable("work1_benchmarks"),
+    run(executable(f"work{args.work}_benchmarks"),
         f"--benchmark_repetitions={args.repetitions}",
         f"--benchmark_out={RESULTS / 'benchmarks.json'}",
         "--benchmark_out_format=json")
@@ -122,15 +128,21 @@ def main():
         encoding="utf-8")
 
     command = [
-        sys.executable, ROOT / "work1/scripts/make_report.py",
-        "--benchmarks", RESULTS / "benchmarks.json",
+        sys.executable, ROOT / f"work{args.work}/scripts/make_report.py",
         "--tests", RESULTS / "tests.xml",
         "--system", RESULTS / "system.json",
-        "--out-dir", RESULTS, "--out", RESULTS / "report.docx",
     ]
+    options = ["student", "group", "repo"]
+    if args.work == 1:
+        command += ["--benchmarks", RESULTS / "benchmarks.json",
+                    "--out-dir", RESULTS, "--out", RESULTS / "report.docx"]
+        options.append("gpu_bandwidth")
+    else:
+        command += ["--bench", RESULTS / "benchmarks.json",
+                    "--output", RESULTS / "report.docx"]
     if (RESULTS / "leaks.log").exists():
         command += ["--leak-log", RESULTS / "leaks.log"]
-    for option in ("student", "group", "repo", "gpu_bandwidth"):
+    for option in options:
         value = getattr(args, option)
         if value is not None:
             command += ["--" + option.replace("_", "-"), value]
