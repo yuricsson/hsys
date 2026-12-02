@@ -483,8 +483,10 @@ def build(args):
                 "по проверке границ. Запуск вынесен в функцию matmul_naive, не выделяющую память, "
                 "а operator* выделяет результат и вызывает её.")
     kernel_file = "work2/core/src/matmul.cu"
-    report.listing(3, "Кёрнел, функция запуска и operator* (matmul.cu)",
-                   source(kernel_file, "kernel") + "\n" + source(kernel_file, "operator"))
+    report.listing(3, "Кёрнел, функция запуска и operator*",
+                   source(kernel_file, "kernel") + "\n"
+                   + source(kernel_file, "launch") + "\n"
+                   + source("work2/core/src/matrix_product.cu", "operator"))
 
     report.heading("3 Тестирование")
     report.para("Модульные тесты написаны на Google Test. С помощью ::testing::Combine заданы все "

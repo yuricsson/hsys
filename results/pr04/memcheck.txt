@@ -1,0 +1,8 @@
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 2 test suites ran. (5145 ms total)
+[  PASSED  ] 6 tests.
+[  SKIPPED ] 1 test, listed below:
+[  SKIPPED ] HalfOperator.DirectWmma
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
