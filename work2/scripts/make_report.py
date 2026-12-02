@@ -510,7 +510,8 @@ def build(args):
         log = Path(args.leak_log).read_text(encoding="utf-8", errors="replace")
         found = re.findall(r"=+ (LEAK SUMMARY:.*|ERROR SUMMARY:.*)", log)
         summary = "; ".join(line.strip() for line in found)
-        clean = found and all(line.startswith("ERROR SUMMARY: 0 ") for line in found)
+        clean = (any(line.startswith("ERROR SUMMARY: 0 errors") for line in found)
+                 and any("0 bytes leaked" in line for line in found))
         text = ("Проверка утилитой compute-sanitizer (--leak-check full): "
                 f"{summary or 'итоговая строка в журнале не найдена'}.")
         report.para(text if clean else ("todo", text))
